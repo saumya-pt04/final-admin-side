@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+      body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', sans-serif;
+      }
+
+      header {
+        background: linear-gradient(90deg, #212529, #343a40, #495057);
+        color: #f8f9fa;
+        font-size: 38px;
+        font-weight: bold;
+        text-align: left;
+        padding: 15px 20px;
+        border-radius: 0 0 25px 25px;
+        letter-spacing: 2px;
+      }
+
+      .login-card {
+        width: 400px;
+        border-radius: 15px;
+        border: 1px solid #ddd;
+      }
+
+      .btn-dark {
+        font-weight: 600;
+      }
+
+      .admin-icon {
+        font-size: 45px;
+        color: #343a40;
+      }
+
+      .error {
+        color: red;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    
+    <!-- Header -->
+    <header>
+      <i class="bi bi-book"></i> Kitabi Kida <span style="font-size: 20px; font-weight: 400;">| Admin Panel</span>
+    </header>
+
+    <!-- Admin Login Card -->
+    <div class="d-flex justify-content-center align-items-start" style="min-height: 90vh; margin-top: 40px;">
+      <div class="card shadow-lg p-4 login-card">
+        <div class="card-body">
+          <div class="text-center mb-3">
+            <i class="bi bi-shield-lock-fill admin-icon"></i>
+          </div>
+          <h2 class="card-title text-center mb-4">Admin Login</h2>
+          
+          <form id="loginForm" onsubmit="return validateLogin()">
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="inputEmail" class="form-label">Admin Email</label>
+              <input type="email" class="form-control" id="inputEmail" placeholder="Enter admin email">
+              <div id="emailError" class="error"></div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="inputPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="inputPassword" placeholder="Enter password">
+              <div id="passwordError" class="error"></div>
+            </div>
+
+            <!-- Login Button -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-dark"><a href="admin-3.html" style="text-decoration: none; color:azure">Login</a></button>
+            </div>
+          </form>
+
+          <!-- Forgot Password -->
+          <p class="text-center mt-3 mb-0">
+            <a href="#" class="text-decoration-none">Forgot Password?</a>
+          </p>
+          <p class="text-center">
+            Don’t have an account? <a href="admin-1.html" class="text-decoration-none">Register</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Validation Script -->
+    <script>
+      function validateLogin() {
+        let email = document.getElementById("inputEmail").value.trim();
+        let password = document.getElementById("inputPassword").value.trim();
+        let valid = true;
+
+        // Clear previous errors
+        document.getElementById("emailError").innerHTML = "";
+        document.getElementById("passwordError").innerHTML = "";
+
+        // Email validation
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (email === "") {
+          document.getElementById("emailError").innerHTML = "Please enter your email.";
+          valid = false;
+        } else if (!email.match(emailPattern)) {
+          document.getElementById("emailError").innerHTML = "Please enter a valid email address.";
+          valid = false;
+        }
+
+        // Password validation
+        if (password === "") {
+          document.getElementById("passwordError").innerHTML = "Please enter your password.";
+          valid = false;
+        } else if (password.length < 6) {
+          document.getElementById("passwordError").innerHTML = "Password must be at least 6 characters long.";
+          valid = false;
+        }
+
+        // If valid
+        if (valid) {
+          alert("Login Successful!");
+          window.location.href = "admin-dashboard.html"; // redirect page
+        }
+
+        return false; // prevent default form submission
+      }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

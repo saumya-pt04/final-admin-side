@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Settings - Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --light-bg: #f7f9fc;
+      --white-card: #ffffff;
+      --dark-primary: #212529;
+      --dark-secondary: #343a40;
+      --main-text: #212529;
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --focus-ring: 0 0 0 0.25rem rgba(33, 37, 41, 0.25);
+    }
+
+    body {
+      background-color: var(--light-bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--main-text);
+      min-height: 100vh;
+      padding-bottom: 70px;
+    }
+
+    header {
+        background: linear-gradient(90deg, #212529, #343a40, #495057);
+        color: #f8f9fa;
+        font-size: 36px;
+        font-weight: bold;
+        padding: 15px 20px;
+        border-radius: 0 0 25px 25px;
+        letter-spacing: 2px;
+      }
+      .profile-header {
+        background: #212529;
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 4px 12px rgb(52, 50, 50);
+      }
+      .profile-header img {
+        border: 5px solid white;
+      }
+
+    .navbar {
+      background-color: var(--dark-primary);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+      padding: 15px 30px;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 1.5rem;
+      color:#ddd;
+    }
+
+    .card {
+      border-radius: 16px;
+      background-color: var(--white-card);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #e9ecef;
+      transition: box-shadow 0.3s;
+    }
+    .card:hover {
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: var(--dark-secondary);
+      margin-bottom: 8px;
+    }
+    .form-control, .form-select {
+      border-radius: 10px;
+      padding: 10px 15px;
+      border-color: #dee2e6;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--dark-primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    .form-control-color {
+      height: 44px;
+      padding: 5px;
+      width: 80px !important;
+    }
+
+    .save-btn {
+      background-color: var(--dark-primary);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+    .save-btn:hover {
+      background-color: var(--dark-secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    .btn-success-security {
+      background-color: #28a745;
+      border-color: #28a745;
+    }
+    .btn-success-security:hover {
+      background-color: #218838;
+      border-color: #218838;
+    }
+
+    .footer {
+      background: linear-gradient(90deg, #212529, #343a40);
+      color: #ddd;
+      padding: 15px 0;
+      text-align: center;
+      font-weight: 500;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+    .footer span {
+      color: #ddd;
+    }
+
+    /* Alert Box Styling */
+    #alertBox {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1055;
+      min-width: 300px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Admin Header -->
+    <header>
+      <div class="container d-flex justify-content-between align-items-center">
+        <div><i class="bi bi-shield-lock"></i> Global Site Setting </div>
+        <ul class="navbar-nav me-3">
+              <li class="nav-item">
+                <a class="nav-link text-light" href="admin-3.html" style="font-size: 22px;">Home</a>
+              </li>
+              </ul>
+        
+      </div>
+    </header>
+
+  <div id="alertBox"></div>
+
+  <div class="container my-5">
+    <div class="row g-4">
+
+      <!-- General Configuration -->
+      <div class="col-lg-6">
+        <div class="card p-4">
+          <h5 class="mb-4 text-primary"><i class="bi bi-sliders me-2"></i> General Configuration</h5>
+          <form id="generalForm" novalidate>
+            <div class="mb-3">
+              <label for="siteName" class="form-label">Site Name</label>
+              <input type="text" id="siteName" class="form-control" placeholder="Enter site name" required>
+              <div class="invalid-feedback">Please enter a valid site name.</div>
+            </div>
+            <div class="mb-3">
+              <label for="adminEmail" class="form-label">Primary Admin Email</label>
+              <input type="email" id="adminEmail" class="form-control" placeholder="Enter admin email" required>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="mb-4">
+              <label for="timezone" class="form-label">Timezone</label>
+              <select id="timezone" class="form-select" required>
+                <option value="">Select a timezone</option>
+                <option selected>Asia/Kolkata (IST)</option>
+                <option>America/New_York (EST)</option>
+                <option>Europe/London (GMT)</option>
+              </select>
+              <div class="invalid-feedback">Please select a timezone.</div>
+            </div>
+            <button type="submit" class="btn save-btn w-100"><i class="bi bi-save me-2"></i> Save General Settings</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Appearance & Branding -->
+      <div class="col-lg-6">
+        <div class="card p-4">
+          <h5 class="mb-4 text-danger"><i class="bi bi-palette-fill me-2"></i> Appearance & Branding</h5>
+          <form id="appearanceForm" novalidate>
+            <div class="mb-3">
+              <label for="themeSelect" class="form-label">Default Theme</label>
+              <select id="themeSelect" class="form-select" required>
+                <option value="">Select theme</option>
+                <option selected>Light</option>
+                <option>Dark</option>
+                <option>System Default</option>
+              </select>
+              <div class="invalid-feedback">Please choose a theme.</div>
+            </div>
+            <div class="mb-3">
+              <label for="logoUpload" class="form-label">Logo Upload</label>
+              <input type="file" id="logoUpload" class="form-control" accept=".png,.svg">
+              <small class="form-text text-muted">Max file size 5MB. Formats: PNG, SVG.</small>
+              <div class="invalid-feedback">Please upload a valid PNG or SVG file under 5MB.</div>
+            </div>
+            <div class="mb-4">
+              <label for="primaryColor" class="form-label">Primary Color Accent</label>
+              <input type="color" id="primaryColor" class="form-control form-control-color" value="#212529" required>
+            </div>
+            <button type="submit" class="btn save-btn w-100"><i class="bi bi-brush me-2"></i> Save Appearance</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Security & Authentication -->
+      <div class="col-lg-12">
+        <div class="card p-4">
+          <h5 class="mb-4 text-success"><i class="bi bi-shield-lock-fill me-2"></i> Security & Authentication</h5>
+          <form id="securityForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="passwordPolicy" class="form-label">Password Policy</label>
+                <select id="passwordPolicy" class="form-select" required>
+                  <option selected>Strong (8+ chars, mix letters/numbers/symbols)</option>
+                  <option>Medium (6+ chars, letters & numbers)</option>
+                  <option>Weak (any password allowed)</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label for="twofa" class="form-label">Two-Factor Authentication</label>
+                <select id="twofa" class="form-select" required>
+                  <option selected>Enabled</option>
+                  <option>Disabled</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label for="sessionTimeout" class="form-label">Session Timeout (minutes)</label>
+                <input type="number" id="sessionTimeout" class="form-control" value="30" min="1" required>
+                <div class="invalid-feedback">Enter a valid number greater than 0.</div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <button type="submit" class="btn save-btn btn-success-security w-100"><i class="bi bi-shield-check me-2"></i> Save Security Settings</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <span>&copy; Admin Panel System | Read - Learn - Enjoy</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const showAlert = (type, message) => {
+      const alertBox = document.getElementById('alertBox');
+      const alertHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>`;
+      alertBox.innerHTML = alertHTML;
+      setTimeout(() => { alertBox.innerHTML = ''; }, 4000);
+    };
+
+    // General Form
+    document.getElementById('generalForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!this.checkValidity()) {
+        this.classList.add('was-validated');
+        showAlert('danger', 'Please fill all required general settings correctly.');
+        return;
+      }
+      showAlert('success', 'General settings saved successfully!');
+      this.classList.remove('was-validated');
+    });
+
+    // Appearance Form
+    document.getElementById('appearanceForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById('logoUpload');
+      const file = fileInput.files[0];
+      if (file) {
+        const validTypes = ['image/png', 'image/svg+xml'];
+        if (!validTypes.includes(file.type) || file.size > 5 * 1024 * 1024) {
+          fileInput.classList.add('is-invalid');
+          showAlert('danger', 'Invalid logo file. Upload PNG or SVG under 5MB.');
+          return;
+        } else fileInput.classList.remove('is-invalid');
+      }
+      if (!this.checkValidity()) {
+        this.classList.add('was-validated');
+        showAlert('danger', 'Please fill all appearance fields correctly.');
+        return;
+      }
+      showAlert('success', 'Appearance settings updated successfully!');
+      this.classList.remove('was-validated');
+    });
+
+    // Security Form
+    document.getElementById('securityForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const sessionTimeout = document.getElementById('sessionTimeout');
+      if (sessionTimeout.value < 1) {
+        sessionTimeout.classList.add('is-invalid');
+        showAlert('danger', 'Session timeout must be greater than 0.');
+        return;
+      } else {
+        sessionTimeout.classList.remove('is-invalid');
+      }
+      if (!this.checkValidity()) {
+        this.classList.add('was-validated');
+        showAlert('danger', 'Please correct errors in the security form.');
+        return;
+      }
+      showAlert('success', 'Security settings saved successfully!');
+      this.classList.remove('was-validated');
+    });
+  </script>
+
+</body>
+</html>

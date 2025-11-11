@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Books - Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --light-bg: #f7f9fc;
+      --white-card: #ffffff;
+      --dark-primary: #212529;
+      --dark-secondary: #343a40;
+      --main-text: #212529;
+      --secondary-text: #6c757d;
+      --accent-gold: #ffc107;
+      --shadow-soft: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      background-color: var(--light-bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--main-text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      height: 100vh;
+      background: linear-gradient(180deg, #212529, #343a40);
+      color: white;
+      padding-top: 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 250px;
+      box-shadow: 4px 0 15px rgba(0, 0, 0, 0.3);
+      overflow-y: auto;
+      z-index: 1000;
+    }
+
+    .sidebar h4 {
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+      color: #ddd;
+    }
+
+    .sidebar a {
+      color: #ddd;
+      text-decoration: none;
+      display: block;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin: 6px 12px;
+      font-size: 15px;
+      transition: all 0.4s ease;
+    }
+
+    .sidebar a i {
+      margin-right: 10px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: linear-gradient(90deg, #495057, #6c757d);
+      color: #fff;
+      transform: translateX(5px);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--dark-primary);
+      color: #ddd;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      padding: 15px 30px;
+      margin-left: 250px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ddd;
+    }
+
+    /* Main Content */
+    .content {
+      margin-left: 270px;
+      padding: 40px 30px 80px;
+      transition: all 0.3s ease;
+    }
+
+    .card {
+      border-radius: 16px;
+      background-color: var(--white-card);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #e9ecef;
+      padding: 30px;
+      margin-bottom: 50px;
+    }
+
+    .card h4 {
+      font-weight: 700;
+      color: var(--dark-primary);
+      border-bottom: 1px solid #e9ecef;
+      padding-bottom: 15px;
+      margin-bottom: 25px !important;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: var(--dark-secondary);
+    }
+
+    .form-control, .form-select {
+      border-radius: 10px;
+      padding: 10px 15px;
+    }
+
+    textarea.form-control {
+      resize: none;
+    }
+
+    .btn-custom {
+      background-color: var(--dark-primary);
+      color: white;
+      border-radius: 10px;
+      font-weight: 600;
+      padding: 10px 20px;
+    }
+
+    .btn-custom:hover {
+      background-color: var(--dark-secondary);
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(90deg, #212529, #343a40);
+      color: #ddd;
+      padding: 15px 0;
+      text-align: center;
+      position: fixed;
+      bottom: 0;
+      left: 250px;
+      width: calc(100% - 250px);
+      z-index: 998;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+      .navbar, .footer, .content {
+        margin-left: 0;
+        width: 100%;
+      }
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h4 class="text-center">📚 Admin Panel</h4>
+    <a href="admin-3.html" class="active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+    <a href="admin-5.html"><i class="bi bi-people-fill"></i> Manage Users</a>
+    <a href="admin-4.html"><i class="bi bi-book-half"></i> Add Books</a>
+    <a href="admin-6.html"><i class="bi bi-bar-chart-fill"></i> Manage Review</a>
+    <a href="admin-7.html"><i class="bi bi-envelope-fill"></i> Support Inbox</a>
+    <a href="admin-8.html"><i class="bi bi-person-circle"></i> Profile</a>
+    <a href="admin-9.html"><i class="bi bi-sliders"></i> Settings</a>
+    <a href="admin-2.html" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</a>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-4">
+      <h4 class="m-0">Kitabi Kida</h4>
+      <div class="ms-auto d-flex align-items-center">
+        <div class="input-group">
+          <input class="form-control" id="searchInput" type="search" placeholder="Search users..." aria-label="Search">
+          <button class="btn text-light" type="submit"><i class="bi bi-search"></i></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="content">
+    <div class="card">
+      <h4>➕ Add Book Details</h4>
+      <form id="bookForm">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <label for="title" class="form-label">Book Title</label>
+            <input type="text" class="form-control" id="title" placeholder="Enter book title">
+          </div>
+          <div class="col-md-6">
+            <label for="author" class="form-label">Author</label>
+            <input type="text" class="form-control" id="author" placeholder="Enter author name">
+          </div>
+          <div class="col-md-6">
+            <label for="genre" class="form-label">Genre</label>
+            <select id="genre" class="form-select">
+              <option selected disabled>Choose genre...</option>
+              <option>Fiction</option>
+              <option>Non-Fiction</option>
+              <option>Romance</option>
+              <option>Thriller</option>
+              <option>Science</option>
+              <option>Biography</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="published" class="form-label">Published Date</label>
+            <input type="date" class="form-control" id="published">
+          </div>
+          <div class="col-md-6">
+            <label for="isbn" class="form-label">ISBN</label>
+            <input type="text" class="form-control" id="isbn" placeholder="Enter 13-digit ISBN number">
+          </div>
+          <div class="col-md-6">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" class="form-select">
+              <option selected disabled>Choose status...</option>
+              <option>Published</option>
+              <option>Draft</option>
+              <option>Archived</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label for="desc" class="form-label">Description</label>
+            <textarea class="form-control" id="desc" rows="4" placeholder="Enter book description"></textarea>
+          </div>
+          <div class="col-12">
+            <label for="cover" class="form-label">Upload Book Cover</label>
+            <input class="form-control" type="file" id="cover" accept="image/*">
+          </div>
+        </div>
+        <div class="mt-5 text-end">
+          <button type="reset" class="btn btn-outline-secondary me-2">Reset</button>
+          <button type="submit" class="btn btn-custom">💾 Save Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <span>&copy; Admin Panel System | Read - Learn - Enjoy</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.getElementById('bookForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      let title = document.getElementById('title').value.trim();
+      let author = document.getElementById('author').value.trim();
+      let genre = document.getElementById('genre').value;
+      let published = document.getElementById('published').value;
+      let isbn = document.getElementById('isbn').value.trim();
+      let status = document.getElementById('status').value;
+      let desc = document.getElementById('desc').value.trim();
+      let cover = document.getElementById('cover').files.length;
+
+      if (!title || !author || genre === "Choose genre..." || !published || !isbn || status === "Choose status..." || !desc || cover === 0) {
+        alert("⚠️ Please fill in all fields before submitting!");
+        return;
+      }
+
+      if (!/^\d{13}$/.test(isbn)) {
+        alert("📘 ISBN must be exactly 13 digits and numeric!");
+        return;
+      }
+
+      let today = new Date().toISOString().split('T')[0];
+      if (published > today) {
+        alert("📅 Published date cannot be in the future!");
+        return;
+      }
+
+      alert("✅ Book details have been successfully validated and saved!");
+      document.getElementById('bookForm').reset();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", function(e) {
+      e.preventDefault();
+      let confirmLogout = confirm("Are you sure you want to log out?");
+      if (confirmLogout) {
+        window.location.href = "admin-2.html";
+      }
+    });
+  </script>
+</body>
+</html>
